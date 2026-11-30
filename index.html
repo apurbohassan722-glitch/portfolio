@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galib Hasan Rafe | Full-Stack Web Developer &amp; CSE Student</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Tailwind Config -->
+  <script src="tailwind-config.js"></script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans antialiased bg-obsidian text-zinc-100 bg-grid-pattern relative">
+
+  <!-- 1. Sleek Top Scroll-Progress Bar -->
+  <div id="scroll-progress" role="progressbar" aria-label="Page reading progress"></div>
+
+  <!-- Ambient Radial Crimson Aura -->
+  <div class="pointer-events-none fixed top-[-200px] left-1/2 -translate-x-1/2 w-[820px] h-[420px] rounded-full bg-crimson/15 blur-[140px] z-0"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- STICKY GLASSMORPHIC NAVBAR -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-obsidian/75 border-b border-zinc-800/80 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-crimson/15 border border-crimson/40 flex items-center justify-center font-mono font-bold text-crimson-bright group-hover:bg-crimson group-hover:text-white group-hover:shadow-[0_0_18px_rgba(255,42,95,0.55)] transition-all duration-300">
+          G
+        </span>
+        <span class="font-mono font-bold text-lg tracking-tight text-white">
+          GHR<span class="text-crimson-bright">.</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400" aria-label="Main Navigation">
+        <a href="#philosophy" data-section="philosophy" class="nav-link hover:text-white">Philosophy</a>
+        <a href="#projects" data-section="projects" class="nav-link hover:text-white">Projects</a>
+        <a href="#timeline" data-section="timeline" class="nav-link hover:text-white">Timeline</a>
+        <a href="#toolkit" data-section="toolkit" class="nav-link hover:text-white">Toolkit</a>
+        <a href="#contact" data-section="contact" class="nav-link hover:text-white">Contact</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <button onclick="copyEmail()" class="magnetic-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:border-crimson/60 hover:text-white flex items-center gap-2 cursor-pointer" title="Copy Email Address">
+          <i class="fa-regular fa-copy text-crimson-bright"></i>
+          <span>Copy Email</span>
+        </button>
+        <a href="#contact" class="magnetic-btn px-4 py-2 rounded-lg text-xs font-semibold bg-crimson hover:bg-crimson-bright text-white shadow-lg shadow-crimson/25">
+          Hire / Connect
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white focus:outline-none">
+        <i class="fa-solid fa-bars text-lg" id="menu-icon"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal/95 backdrop-blur-xl border-b border-zinc-800 px-4 pt-3 pb-5 space-y-2">
+      <a href="#philosophy" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-zinc-900 hover:text-white">Philosophy</a>
+      <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-zinc-900 hover:text-white">Projects</a>
+      <a href="#timeline" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-zinc-900 hover:text-white">Timeline</a>
+      <a href="#toolkit" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-zinc-900 hover:text-white">Toolkit</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-zinc-900 hover:text-white">Contact</a>
+      <div class="pt-2 flex gap-2">
+        <button onclick="copyEmail()" class="flex-1 py-2.5 rounded-lg text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-200 flex items-center justify-center gap-2">
+          <i class="fa-regular fa-copy text-crimson-bright"></i> Copy Email
+        </button>
+        <a href="#contact" class="mobile-link flex-1 py-2.5 rounded-lg text-xs font-semibold bg-crimson text-white text-center">
+          Connect
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative overflow-hidden">
+      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+      <div class="pointer-events-none absolute top-1/2 right-[8%] -translate-y-1/2 w-[420px] h-[420px] rounded-full bg-crimson/15 blur-[120px] z-0"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 md:pt-24 md:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="hero-fade-up inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-crimson/10 border border-crimson/35 text-xs font-mono text-crimson-bright backdrop-blur-sm" style="--delay: 0.05s;">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-crimson-bright opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-crimson-bright"></span>
+              </span>
+              Open to Frontend &amp; Full-Stack Opportunities
+            </div>
+
+            <div class="space-y-3">
+              <p class="hero-fade-up font-mono text-xs sm:text-sm text-zinc-400 tracking-wider uppercase" style="--delay: 0.14s;">
+                Dhaka, Bangladesh &bull; University of Scholars
+              </p>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+                <span class="kinetic-clip"><span class="kinetic-word" style="--delay: 0.18s;">Galib</span></span>
+                <span class="kinetic-clip"><span class="kinetic-word" style="--delay: 0.26s;">Hasan</span></span>
+                <span class="kinetic-clip"><span class="kinetic-word text-transparent bg-clip-text bg-gradient-to-r from-crimson-bright via-rose-400 to-crimson" style="--delay: 0.34s;">Rafe</span></span>
+              </h1>
+
+              <div class="hero-fade-up flex items-center gap-2 font-mono text-sm sm:text-base text-zinc-300 pt-1" style="--delay: 0.42s;">
+                <span class="text-crimson-bright font-bold">&gt;_</span>
+                <span>Building</span>
+                <span id="dynamic-role" class="text-white font-semibold border-b border-crimson/60 pb-0.5">Full-Stack Web Systems</span>
+                <span class="inline-block w-2 h-4 bg-crimson-bright animate-blink"></span>
+              </div>
+            </div>
+
+            <p class="hero-fade-up text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl" style="--delay: 0.5s;">
+              4th-Year CSE Student &amp; Full-Stack Web Developer crafting resilient, responsive web applications—from secure <span class="text-zinc-200">SSLCommerz</span> payment flows to interactive frontend architectures.
+            </p>
+
+            <div class="hero-fade-up flex flex-wrap items-center gap-4 pt-2" style="--delay: 0.58s;">
+              <a href="#projects" class="magnetic-btn px-6 py-3.5 rounded-xl font-semibold text-sm bg-crimson hover:bg-crimson-bright text-white shadow-lg shadow-crimson/30 flex items-center gap-2.5 group">
+                <span>Explore Projects</span>
+                <i class="fa-solid fa-arrow-down text-xs group-hover:translate-y-0.5 transition-transform"></i>
+              </a>
+              <a href="#contact" class="magnetic-btn px-6 py-3.5 rounded-xl font-semibold text-sm bg-surface/90 hover:bg-zinc-800 border border-zinc-800 hover:border-crimson/50 text-zinc-200 flex items-center gap-2">
+                <span>Get in Touch</span>
+                <i class="fa-regular fa-paper-plane text-xs text-crimson-bright"></i>
+              </a>
+            </div>
+
+            <div class="hero-fade-up pt-5 grid grid-cols-3 gap-4 border-t border-zinc-800/80 max-w-lg" style="--delay: 0.66s;">
+              <div>
+                <div class="font-mono text-xl sm:text-2xl font-bold text-white">
+                  <span class="stat-counter" data-target="4" data-suffix="th Year">4th Year</span>
+                </div>
+                <div class="text-xs text-zinc-500">B.Sc. in CSE</div>
+              </div>
+              <div>
+                <div class="font-mono text-xl sm:text-2xl font-bold text-crimson-bright">
+                  <span class="stat-counter" data-target="15" data-suffix="+">0+</span>
+                </div>
+                <div class="text-xs text-zinc-500">Core Technologies</div>
+              </div>
+              <div>
+                <div class="font-mono text-xl sm:text-2xl font-bold text-white">
+                  <span class="stat-counter" data-target="100" data-suffix="%">0%</span>
+                </div>
+                <div class="text-xs text-zinc-500">End-to-End Execution</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Executable Terminal -->
+          <div class="lg:col-span-5 hero-fade-up" style="--delay: 0.35s;">
+            <div id="hero-terminal-card" class="spotlight-card tilt-card relative rounded-2xl bg-charcoal/95 border border-zinc-800 p-1 crimson-glow overflow-hidden backdrop-blur-md">
+              <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-crimson-bright to-transparent"></div>
+
+              <div class="relative z-10 flex items-center justify-between px-4 py-3 bg-obsidian/95 rounded-t-xl border-b border-zinc-800/90">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-crimson-bright/90"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                  <span class="ml-2 font-mono text-xs text-zinc-400">galib@dev-node:~</span>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-crimson/15 text-crimson-bright border border-crimson/30">
+                  INTERACTIVE SHELL
+                </span>
+              </div>
+
+              <div id="terminal-output" class="relative z-10 p-4 sm:p-5 font-mono text-xs leading-relaxed bg-charcoal/95 h-[240px] overflow-y-auto space-y-2.5">
+                <div class="text-zinc-500">// Type a command below or click a quick-command chip:</div>
+                <div class="text-zinc-300">
+                  <span class="text-crimson-bright">galib@dev:~$</span> whoami
+                </div>
+                <div class="text-zinc-300 pl-2 border-l-2 border-crimson/50 space-y-1">
+                  <div><span class="text-white font-semibold">Galib Hasan Rafe</span> - 4th-Year CSE @ University of Scholars</div>
+                  <div class="text-zinc-400">Focus: Full-Stack Web, Secure Auth, Payments &amp; Interactive UI</div>
+                </div>
+              </div>
+
+              <div class="relative z-10 px-4 py-2 bg-obsidian/70 border-t border-zinc-800/70 flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-mono text-zinc-500 mr-1">Run:</span>
+                <button onclick="executeTerminalCommand('whoami')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-900 hover:bg-crimson text-zinc-300 hover:text-white border border-zinc-800 transition-colors cursor-pointer">whoami</button>
+                <button onclick="executeTerminalCommand('projects')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-900 hover:bg-crimson text-zinc-300 hover:text-white border border-zinc-800 transition-colors cursor-pointer">projects</button>
+                <button onclick="executeTerminalCommand('skills')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-900 hover:bg-crimson text-zinc-300 hover:text-white border border-zinc-800 transition-colors cursor-pointer">skills</button>
+                <button onclick="executeTerminalCommand('contact')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-900 hover:bg-crimson text-zinc-300 hover:text-white border border-zinc-800 transition-colors cursor-pointer">contact</button>
+                <button onclick="executeTerminalCommand('clear')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-900 hover:bg-zinc-700 text-zinc-400 hover:text-white border border-zinc-800 transition-colors cursor-pointer">clear</button>
+              </div>
+
+              <form id="terminal-form" class="relative z-10 px-4 py-2.5 bg-obsidian rounded-b-xl border-t border-zinc-800 flex items-center gap-2 font-mono text-xs">
+                <span class="text-crimson-bright font-bold">$</span>
+                <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type whoami, projects, skills, contact, clear..." class="w-full bg-transparent text-white placeholder-zinc-600 focus:outline-none">
+                <button type="submit" class="text-[11px] text-crimson-bright hover:text-white font-semibold cursor-pointer">Enter</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUAL-ROW TECH STACK MARQUEE -->
+    <section aria-label="Core Technologies" class="border-y border-zinc-800/80 bg-charcoal/80 py-6 overflow-hidden marquee-wrapper space-y-3.5">
+      <div class="flex w-max animate-marquee-left items-center gap-4">
+        <div class="flex items-center gap-4 font-mono text-xs sm:text-sm font-semibold tracking-wider text-zinc-300">
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-html5 text-crimson-bright"></i> HTML5</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-css3-alt text-crimson-bright"></i> CSS3 / TAILWIND</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-js text-crimson-bright"></i> JAVASCRIPT</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-react text-crimson-bright"></i> REACT</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-node-js text-crimson-bright"></i> NODE.JS</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-java text-crimson-bright"></i> JAVA/JSP</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-python text-crimson-bright"></i> PYTHON</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-cube text-crimson-bright"></i> THREE.JS</span>
+        </div>
+        <div class="flex items-center gap-4 font-mono text-xs sm:text-sm font-semibold tracking-wider text-zinc-300" aria-hidden="true">
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-html5 text-crimson-bright"></i> HTML5</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-css3-alt text-crimson-bright"></i> CSS3 / TAILWIND</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-js text-crimson-bright"></i> JAVASCRIPT</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-react text-crimson-bright"></i> REACT</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-node-js text-crimson-bright"></i> NODE.JS</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-java text-crimson-bright"></i> JAVA/JSP</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-python text-crimson-bright"></i> PYTHON</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-cube text-crimson-bright"></i> THREE.JS</span>
+        </div>
+      </div>
+
+      <div class="flex w-max animate-marquee-right items-center gap-4">
+        <div class="flex items-center gap-4 font-mono text-xs sm:text-sm font-semibold tracking-wider text-zinc-300">
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-database text-crimson-bright"></i> MYSQL</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-leaf text-crimson-bright"></i> MONGODB</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-credit-card text-crimson-bright"></i> SSLCOMMERZ API</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-shield-halved text-crimson-bright"></i> BCRYPTJS AUTH</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-git-alt text-crimson-bright"></i> GIT &amp; GITHUB</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-figma text-crimson-bright"></i> FIGMA UI/UX</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-microchip text-crimson-bright"></i> C/C++ EMBEDDED</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-file-code text-crimson-bright"></i> LATEX / OVERLEAF</span>
+        </div>
+        <div class="flex items-center gap-4 font-mono text-xs sm:text-sm font-semibold tracking-wider text-zinc-300" aria-hidden="true">
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-database text-crimson-bright"></i> MYSQL</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-leaf text-crimson-bright"></i> MONGODB</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-credit-card text-crimson-bright"></i> SSLCOMMERZ API</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-shield-halved text-crimson-bright"></i> BCRYPTJS AUTH</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-git-alt text-crimson-bright"></i> GIT &amp; GITHUB</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-brands fa-figma text-crimson-bright"></i> FIGMA UI/UX</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-microchip text-crimson-bright"></i> C/C++ EMBEDDED</span>
+          <span class="marquee-pill px-4 py-2 rounded-full bg-obsidian/90 border border-zinc-800 flex items-center gap-2"><i class="fa-solid fa-file-code text-crimson-bright"></i> LATEX / OVERLEAF</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING PHILOSOPHY -->
+    <section id="philosophy" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 reveal-section">
+      <div class="mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-crimson-bright font-semibold">Engineering Mindset</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">How I Build</h2>
+        <p class="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
+          Core principles guiding every line of code, database schema, and user interface I ship.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="stagger-item spotlight-card tilt-card rounded-2xl bg-surface border border-zinc-800 p-7 relative overflow-hidden group" style="--stagger-idx: 0;">
+          <div class="relative z-10">
+            <div class="w-11 h-11 rounded-xl bg-crimson/10 border border-crimson/30 flex items-center justify-center text-crimson-bright mb-6 group-hover:scale-110 group-hover:bg-crimson group-hover:text-white transition-all duration-300">
+              <i class="fa-solid fa-rocket text-lg"></i>
+            </div>
+            <div class="font-mono text-xs text-crimson-bright mb-1">01 Practical Execution</div>
+            <h3 class="text-xl font-bold text-white mb-3">Ship Working Systems</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Shipping functional, end-to-end systems over over-engineered theory. I focus on turning requirements into working, testable software that solves real user problems.
+            </p>
+          </div>
+        </div>
+
+        <div class="stagger-item spotlight-card tilt-card rounded-2xl bg-surface border border-zinc-800 p-7 relative overflow-hidden group" style="--stagger-idx: 1;">
+          <div class="relative z-10">
+            <div class="w-11 h-11 rounded-xl bg-crimson/10 border border-crimson/30 flex items-center justify-center text-crimson-bright mb-6 group-hover:scale-110 group-hover:bg-crimson group-hover:text-white transition-all duration-300">
+              <i class="fa-solid fa-layer-group text-lg"></i>
+            </div>
+            <div class="font-mono text-xs text-crimson-bright mb-1">02 Clean Architecture</div>
+            <h3 class="text-xl font-bold text-white mb-3">Structured &amp; Secure</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Maintainable component structures, secure password hashing and authentication, and normalized relational databases built to scale cleanly without technical debt.
+            </p>
+          </div>
+        </div>
+
+        <div class="stagger-item spotlight-card tilt-card rounded-2xl bg-surface border border-zinc-800 p-7 relative overflow-hidden group" style="--stagger-idx: 2;">
+          <div class="relative z-10">
+            <div class="w-11 h-11 rounded-xl bg-crimson/10 border border-crimson/30 flex items-center justify-center text-crimson-bright mb-6 group-hover:scale-110 group-hover:bg-crimson group-hover:text-white transition-all duration-300">
+              <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+            </div>
+            <div class="font-mono text-xs text-crimson-bright mb-1">03 User-First Craft</div>
+            <h3 class="text-xl font-bold text-white mb-3">Fast &amp; Responsive UI</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Responsive mobile-first interfaces, 60fps hardware-accelerated motion, clear visual hierarchy, and intuitive flows across every screen size.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 border-t border-zinc-800/60 reveal-section">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-crimson-bright font-semibold">Selected Work</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Shipped Builds</h2>
+          <p class="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
+            Full-stack e-commerce platforms, embedded robotics, interactive 3D browser prototypes, and academic coursework.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="project-filters">
+          <button onclick="filterProjects('all')" data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-crimson text-white shadow-md shadow-crimson/25 transition-all cursor-pointer">
+            All Builds (4)
+          </button>
+          <button onclick="filterProjects('fullstack')" data-filter="fullstack" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-surface border border-zinc-800 text-zinc-400 hover:text-white transition-all cursor-pointer">
+            Web &amp; Full-Stack
+          </button>
+          <button onclick="filterProjects('hardware')" data-filter="hardware" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-surface border border-zinc-800 text-zinc-400 hover:text-white transition-all cursor-pointer">
+            Robotics &amp; 3D
+          </button>
+          <button onclick="filterProjects('research')" data-filter="research" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-surface border border-zinc-800 text-zinc-400 hover:text-white transition-all cursor-pointer">
+            Research
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+        <!-- Project 1: HAMBA.com -->
+        <article data-category="fullstack" style="--stagger-idx: 0;" class="stagger-item project-card spotlight-card tilt-card rounded-2xl bg-surface border border-zinc-800 p-6 sm:p-8 flex flex-col justify-between group">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-crimson/15 text-crimson-bright border border-crimson/35">
+                Featured Flagship
+              </span>
+              <span class="text-xs font-mono text-zinc-500">E-Commerce &amp; FinTech</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-crimson-bright transition-colors mb-3">
+              HAMBA.com &mdash; E-Commerce &amp; SSLCommerz Platform
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Full-stack online store featuring salted password authentication (<code class="text-zinc-200 font-mono text-xs">bcryptjs</code>), dynamic product catalog &amp; cart workflows, and <strong class="text-zinc-200 font-medium">SSLCommerz</strong> payment gateway sandbox integration.
+            </p>
+            <ul class="space-y-1.5 text-xs text-zinc-300 mb-6 font-mono">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-crimson-bright"></i> Secure credential hashing &amp; session protection</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-crimson-bright"></i> End-to-end SSLCommerz sandbox checkout flow</li>
+            </ul>
+          </div>
+          <div class="relative z-10">
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Node.js</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">bcryptjs</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">SSLCommerz</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">MySQL</span>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+              <button onclick="openProjectModal('hamba')" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold bg-crimson hover:bg-crimson-bright text-white shadow-md shadow-crimson/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-eye"></i> Interactive Preview &amp; Specs
+              </button>
+              <a href="#contact" class="py-2.5 px-4 rounded-xl text-xs font-mono bg-obsidian hover:bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-all">
+                Inquire
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Autonomous Line Following Robot -->
+        <article data-category="hardware" style="--stagger-idx: 1;" class="stagger-item project-card spotlight-card tilt-card rounded-2xl bg-surface border border-zinc-800 p-6 sm:p-8 flex flex-col justify-between group">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-zinc-900 text-zinc-300 border border-zinc-700">
+                Embedded &amp; Robotics
+              </span>
+              <span class="text-xs font-mono text-zinc-500">Integrated Design Project I</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-crimson-bright transition-colors mb-3">
+              Autonomous Line Following Robot
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Hardware-software integrated robotics build engineered for Integrated Design Project I. Implemented multi-array IR sensor calibration, H-bridge motor driver PWM speed control, and real-time path-tracking logic.
+            </p>
+            <ul class="space-y-1.5 text-xs text-zinc-300 mb-6 font-mono">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-crimson-bright"></i> Real-time IR sensor threshold calibration</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-crimson-bright"></i> Differential PWM steering for sharp curves</li>
+            </ul>
+          </div>
+          <div class="relative z-10">
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">C/C++</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Microcontrollers</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">IR Sensors</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">PWM Control</span>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+              <button onclick="openProjectModal('robot')" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-crimson border border-zinc-700 hover:border-crimson text-white transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-microchip"></i> Live Sensor Telemetry Preview
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: 3D Racing Game Prototype -->
+        <article data-category="hardware" style="--stagger-idx: 2;" class="stagger-item project-card spotlight-card tilt-card rounded-2xl bg-surface border border-zinc-800 p-6 sm:p-8 flex flex-col justify-between group">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-zinc-900 text-zinc-300 border border-zinc-700">
+                WebGL &amp; Interactive 3D
+              </span>
+              <span class="text-xs font-mono text-zinc-500">Three.js / Canvas</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-crimson-bright transition-colors mb-3">
+              3D Racing Game Prototype
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Browser-based 3D arcade racing prototype built with WebGL/Three.js principles, featuring dynamic track perspective, obstacle collision detection, responsive keyboard/touch steering, and real-time speed telemetry.
+            </p>
+            <ul class="space-y-1.5 text-xs text-zinc-300 mb-6 font-mono">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-crimson-bright"></i> 60fps requestAnimationFrame physics loop</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-crimson-bright"></i> Dynamic camera FOV &amp; bounding-box collision</li>
+            </ul>
+          </div>
+          <div class="relative z-10">
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Three.js</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">HTML5 Canvas</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Game Physics</span>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+              <button onclick="openProjectModal('racing')" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-crimson border border-zinc-700 hover:border-crimson text-white transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-gamepad"></i> Interactive Mini-Track Preview
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Academic Research & Coursework Systems -->
+        <article data-category="fullstack research" style="--stagger-idx: 3;" class="stagger-item project-card spotlight-card tilt-card rounded-2xl bg-surface border border-zinc-800 p-6 sm:p-8 flex flex-col justify-between group">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-zinc-900 text-zinc-300 border border-zinc-700">
+                Research &amp; Coursework
+              </span>
+              <span class="text-xs font-mono text-zinc-500">DBMS / SE / LaTeX</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-crimson-bright transition-colors mb-3">
+              Academic Research &amp; Coursework Systems
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Multi-page JSP &amp; MySQL web systems designed in Figma for DBMS/Software Engineering, paired with IEEE-formatted technical research papers authored in LaTeX/Overleaf.
+            </p>
+            <ul class="space-y-1.5 text-xs text-zinc-300 mb-6 font-mono">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-crimson-bright"></i> 3NF relational schemas &amp; JSP server views</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-crimson-bright"></i> Publication-grade LaTeX manuscripts &amp; BibTeX</li>
+            </ul>
+          </div>
+          <div class="relative z-10">
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">JSP</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">MySQL</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Figma</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">LaTeX / Overleaf</span>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+              <button onclick="openProjectModal('research')" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-crimson border border-zinc-700 hover:border-crimson text-white transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-file-lines"></i> System &amp; Paper Overview
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BOLD STATEMENT BANNER -->
+    <section class="py-16 md:py-24 relative overflow-hidden border-y border-zinc-800/80 bg-charcoal/90 reveal-section">
+      <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <div class="w-[560px] h-[220px] bg-crimson/20 blur-[110px] rounded-full"></div>
+      </div>
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-4">
+        <p class="font-mono text-xs uppercase tracking-[0.25em] text-crimson-bright">
+          Engineering Manifesto
+        </p>
+        <h2 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white">
+          Less Talk<span class="text-crimson-bright">.</span> More Deploys<span class="text-crimson-bright">.</span>
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto pt-2">
+          Ideas only matter when they compile, pass edge cases, and solve problems in production.
+        </p>
+      </div>
+    </section>
+
+    <!-- EDUCATION & MILESTONES TIMELINE -->
+    <section id="timeline" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 reveal-section">
+      <div class="mb-14">
+        <span class="font-mono text-xs uppercase tracking-widest text-crimson-bright font-semibold">Journey &amp; Credentials</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Education &amp; Milestones</h2>
+        <p class="text-zinc-400 mt-2 text-sm sm:text-base">
+          Academic foundation, hands-on engineering builds, and verified certifications.
+        </p>
+      </div>
+
+      <div id="timeline-container" class="relative ml-3 sm:ml-6 space-y-10">
+        <div class="absolute left-0 top-2 bottom-2 w-[2px] bg-zinc-800"></div>
+        <div id="timeline-progress-line" class="absolute left-0 top-2 w-[2px] h-0 bg-gradient-to-b from-crimson via-crimson-bright to-rose-400 shadow-[0_0_14px_#FF2A5F] transition-all duration-150 ease-out"></div>
+
+        <!-- Milestone 1 -->
+        <div class="stagger-item relative pl-8 sm:pl-10 group" style="--stagger-idx: 0;">
+          <span class="timeline-dot absolute -left-[7px] top-1.5 w-4 h-4 rounded-full bg-crimson-bright ring-4 ring-obsidian shadow-[0_0_15px_#FF2A5F] transition-transform duration-300 group-hover:scale-125"></span>
+          <div class="spotlight-card rounded-2xl bg-surface border border-zinc-800 p-6">
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-xs px-2.5 py-1 rounded bg-crimson/15 text-crimson-bright border border-crimson/30">
+                  Current &bull; 4th Year
+                </span>
+                <span class="font-mono text-xs text-zinc-500">University of Scholars, Dhaka</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">
+                B.Sc. in Computer Science &amp; Engineering (4th Year)
+              </h3>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                Building strong theoretical and practical mastery across core computer science domains: <span class="text-zinc-200">Software Engineering, Database Management Systems (DBMS), Operating Systems, Compiler Design, Data Mining &amp; Machine Learning, Cyber Security, and Mobile Application Development.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="stagger-item relative pl-8 sm:pl-10 group" style="--stagger-idx: 1;">
+          <span class="timeline-dot absolute -left-[7px] top-1.5 w-4 h-4 rounded-full bg-zinc-700 ring-4 ring-obsidian transition-all duration-300 group-hover:scale-125"></span>
+          <div class="spotlight-card rounded-2xl bg-surface border border-zinc-800 p-6">
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-xs px-2.5 py-1 rounded bg-zinc-900 text-zinc-300 border border-zinc-700">
+                  Full-Stack Milestone
+                </span>
+                <span class="font-mono text-xs text-zinc-500">Web Architecture &amp; FinTech</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">
+                Full-Stack Web &amp; Payment Integration (HAMBA.com)
+              </h3>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                Architected and developed an end-to-end e-commerce web application implementing <code class="text-zinc-200 font-mono text-xs">bcryptjs</code> authentication security, structured relational schemas, and SSLCommerz payment gateway sandbox integration.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="stagger-item relative pl-8 sm:pl-10 group" style="--stagger-idx: 2;">
+          <span class="timeline-dot absolute -left-[7px] top-1.5 w-4 h-4 rounded-full bg-zinc-700 ring-4 ring-obsidian transition-all duration-300 group-hover:scale-125"></span>
+          <div class="spotlight-card rounded-2xl bg-surface border border-zinc-800 p-6">
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-xs px-2.5 py-1 rounded bg-zinc-900 text-zinc-300 border border-zinc-700">
+                  Certification
+                </span>
+                <span class="font-mono text-xs text-zinc-500">UNICEF P2E Program</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">
+                UNICEF Passport to Earning (P2E) Certified
+              </h3>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                Completed the structured digital skilling, workplace readiness, and technology curriculum and earned official certification.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milestone 4 -->
+        <div class="stagger-item relative pl-8 sm:pl-10 group" style="--stagger-idx: 3;">
+          <span class="timeline-dot absolute -left-[7px] top-1.5 w-4 h-4 rounded-full bg-zinc-700 ring-4 ring-obsidian transition-all duration-300 group-hover:scale-125"></span>
+          <div class="spotlight-card rounded-2xl bg-surface border border-zinc-800 p-6">
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-xs px-2.5 py-1 rounded bg-zinc-900 text-zinc-300 border border-zinc-700">
+                  Hardware &amp; Embedded
+                </span>
+                <span class="font-mono text-xs text-zinc-500">Integrated Design Project I</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">
+                Integrated Design Project I - Robotics
+              </h3>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                Designed, wired, and programmed an autonomous Line Following Robot combining infrared sensor calibration with real-time embedded control logic.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TOOLKIT GRID -->
+    <section id="toolkit" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 border-t border-zinc-800/60 reveal-section">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-crimson-bright font-semibold">Technical Stack</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Skills &amp; Engineering Toolkit</h2>
+          <p class="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
+            Filter across frontend interfaces, backend APIs, databases, and embedded hardware tools.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="toolkit-filters">
+          <button onclick="filterToolkit('all')" data-tk-filter="all" class="tk-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-crimson text-white shadow-md shadow-crimson/25 transition-all cursor-pointer">
+            All
+          </button>
+          <button onclick="filterToolkit('frontend')" data-tk-filter="frontend" class="tk-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-surface border border-zinc-800 text-zinc-400 hover:text-white transition-all cursor-pointer">
+            Frontend
+          </button>
+          <button onclick="filterToolkit('backend')" data-tk-filter="backend" class="tk-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-surface border border-zinc-800 text-zinc-400 hover:text-white transition-all cursor-pointer">
+            Backend
+          </button>
+          <button onclick="filterToolkit('tools')" data-tk-filter="tools" class="tk-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-surface border border-zinc-800 text-zinc-400 hover:text-white transition-all cursor-pointer">
+            Tools &amp; Hardware
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="toolkit-grid">
+        <!-- Card 1: Frontend -->
+        <div data-tk-category="frontend" style="--stagger-idx: 0;" class="stagger-item toolkit-card spotlight-card rounded-2xl bg-surface border border-zinc-800 p-6 sm:p-7">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-crimson/15 border border-crimson/30 flex items-center justify-center text-crimson-bright">
+                  <i class="fa-solid fa-display"></i>
+                </span>
+                <div>
+                  <h3 class="font-bold text-white text-lg">Frontend &amp; Interactive UI</h3>
+                  <span class="text-xs font-mono text-zinc-500">Responsive Web &amp; Motion</span>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-crimson-bright">UI Systems</span>
+            </div>
+
+            <div class="space-y-4 mb-6">
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-zinc-200">HTML5 / CSS3 / Tailwind CSS</span>
+                  <span class="text-crimson-bright">92%</span>
+                </div>
+                <div class="h-1.5 w-full bg-obsidian rounded-full overflow-hidden">
+                  <div class="skill-bar-fill h-full bg-gradient-to-r from-crimson to-crimson-bright rounded-full" data-width="92%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-zinc-200">JavaScript (ES6+) &amp; DOM Animation</span>
+                  <span class="text-crimson-bright">88%</span>
+                </div>
+                <div class="h-1.5 w-full bg-obsidian rounded-full overflow-hidden">
+                  <div class="skill-bar-fill h-full bg-gradient-to-r from-crimson to-crimson-bright rounded-full" data-width="88%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-zinc-200">React &amp; Component Architecture</span>
+                  <span class="text-crimson-bright">82%</span>
+                </div>
+                <div class="h-1.5 w-full bg-obsidian rounded-full overflow-hidden">
+                  <div class="skill-bar-fill h-full bg-gradient-to-r from-crimson to-crimson-bright rounded-full" data-width="82%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Figma Prototyping</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Three.js Basics</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Mobile-First UX</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Backend -->
+        <div data-tk-category="backend" style="--stagger-idx: 1;" class="stagger-item toolkit-card spotlight-card rounded-2xl bg-surface border border-zinc-800 p-6 sm:p-7">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-crimson/15 border border-crimson/30 flex items-center justify-center text-crimson-bright">
+                  <i class="fa-solid fa-server"></i>
+                </span>
+                <div>
+                  <h3 class="font-bold text-white text-lg">Backend, Auth &amp; Payments</h3>
+                  <span class="text-xs font-mono text-zinc-500">Server Logic &amp; FinTech APIs</span>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-crimson-bright">Server &amp; API</span>
+            </div>
+
+            <div class="space-y-4 mb-6">
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-zinc-200">Node.js &amp; REST API Integration</span>
+                  <span class="text-crimson-bright">85%</span>
+                </div>
+                <div class="h-1.5 w-full bg-obsidian rounded-full overflow-hidden">
+                  <div class="skill-bar-fill h-full bg-gradient-to-r from-crimson to-crimson-bright rounded-full" data-width="85%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-zinc-200">SSLCommerz Payment Gateway &amp; bcryptjs</span>
+                  <span class="text-crimson-bright">86%</span>
+                </div>
+                <div class="h-1.5 w-full bg-obsidian rounded-full overflow-hidden">
+                  <div class="skill-bar-fill h-full bg-gradient-to-r from-crimson to-crimson-bright rounded-full" data-width="86%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-zinc-200">Java / JSP Web Applications</span>
+                  <span class="text-crimson-bright">80%</span>
+                </div>
+                <div class="h-1.5 w-full bg-obsidian rounded-full overflow-hidden">
+                  <div class="skill-bar-fill h-full bg-gradient-to-r from-crimson to-crimson-bright rounded-full" data-width="80%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Session Security</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">IPN Webhooks</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Python</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Databases -->
+        <div data-tk-category="backend" style="--stagger-idx: 2;" class="stagger-item toolkit-card spotlight-card rounded-2xl bg-surface border border-zinc-800 p-6 sm:p-7">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-crimson/15 border border-crimson/30 flex items-center justify-center text-crimson-bright">
+                  <i class="fa-solid fa-database"></i>
+                </span>
+                <div>
+                  <h3 class="font-bold text-white text-lg">Databases &amp; Core CS</h3>
+                  <span class="text-xs font-mono text-zinc-500">Data Modeling &amp; Algorithms</span>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-crimson-bright">Data &amp; Core</span>
+            </div>
+
+            <div class="space-y-4 mb-6">
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-zinc-200">MySQL &amp; Relational Schema Design (3NF)</span>
+                  <span class="text-crimson-bright">88%</span>
+                </div>
+                <div class="h-1.5 w-full bg-obsidian rounded-full overflow-hidden">
+                  <div class="skill-bar-fill h-full bg-gradient-to-r from-crimson to-crimson-bright rounded-full" data-width="88%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-zinc-200">MongoDB &amp; Document Stores</span>
+                  <span class="text-crimson-bright">78%</span>
+                </div>
+                <div class="h-1.5 w-full bg-obsidian rounded-full overflow-hidden">
+                  <div class="skill-bar-fill h-full bg-gradient-to-r from-crimson to-crimson-bright rounded-full" data-width="78%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Data Structures</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Operating Systems</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Cyber Security</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Data Mining</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Tools & Hardware -->
+        <div data-tk-category="tools" style="--stagger-idx: 3;" class="stagger-item toolkit-card spotlight-card rounded-2xl bg-surface border border-zinc-800 p-6 sm:p-7">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-crimson/15 border border-crimson/30 flex items-center justify-center text-crimson-bright">
+                  <i class="fa-solid fa-microchip"></i>
+                </span>
+                <div>
+                  <h3 class="font-bold text-white text-lg">Tools, Research &amp; Hardware</h3>
+                  <span class="text-xs font-mono text-zinc-500">DevOps, LaTeX &amp; Microcontrollers</span>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-crimson-bright">Workflow</span>
+            </div>
+
+            <div class="space-y-4 mb-6">
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-zinc-200">Git, GitHub &amp; AI-Assisted Workflows</span>
+                  <span class="text-crimson-bright">90%</span>
+                </div>
+                <div class="h-1.5 w-full bg-obsidian rounded-full overflow-hidden">
+                  <div class="skill-bar-fill h-full bg-gradient-to-r from-crimson to-crimson-bright rounded-full" data-width="90%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-zinc-200">C/C++ Embedded Robotics &amp; IR Sensors</span>
+                  <span class="text-crimson-bright">84%</span>
+                </div>
+                <div class="h-1.5 w-full bg-obsidian rounded-full overflow-hidden">
+                  <div class="skill-bar-fill h-full bg-gradient-to-r from-crimson to-crimson-bright rounded-full" data-width="84%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">Overleaf (LaTeX)</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">VS Code</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">PowerShell / Linux</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300">PWM Motor Drivers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 border-t border-zinc-800/60 reveal-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-crimson-bright font-semibold">Initiate Connection</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Let&apos;s Build Together</h2>
+            <p class="text-zinc-400 mt-3 text-sm sm:text-base leading-relaxed">
+              Looking for a dedicated Frontend or Full-Stack Web Developer intern/junior engineer, or want to collaborate on a project? Reach out directly.
+            </p>
+          </div>
+
+          <div class="spotlight-card p-4 rounded-xl bg-surface border border-zinc-800 flex items-center justify-between gap-3">
+            <div class="relative z-10 overflow-hidden">
+              <div class="text-xs font-mono text-zinc-500">Direct Email</div>
+              <div id="email-display" class="text-sm font-mono text-white truncate">apurbohassan722@gmail.com</div>
+            </div>
+            <button onclick="copyEmail()" class="relative z-10 magnetic-btn shrink-0 px-3.5 py-2 rounded-lg text-xs font-mono bg-crimson/15 hover:bg-crimson text-crimson-bright hover:text-white border border-crimson/30 cursor-pointer flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-xs font-mono uppercase tracking-wider text-zinc-500">Developer Profiles</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="spotlight-card p-3.5 rounded-xl bg-surface border border-zinc-800 hover:border-crimson/50 flex items-center justify-between group transition-all">
+                <span class="relative z-10 flex items-center gap-2.5 text-sm font-medium text-zinc-200 group-hover:text-white">
+                  <i class="fa-brands fa-github text-lg text-crimson-bright"></i> GitHub
+                </span>
+                <i class="relative z-10 fa-solid fa-arrow-up-right-from-square text-xs text-zinc-500 group-hover:text-crimson-bright"></i>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="spotlight-card p-3.5 rounded-xl bg-surface border border-zinc-800 hover:border-crimson/50 flex items-center justify-between group transition-all">
+                <span class="relative z-10 flex items-center gap-2.5 text-sm font-medium text-zinc-200 group-hover:text-white">
+                  <i class="fa-brands fa-linkedin text-lg text-crimson-bright"></i> LinkedIn
+                </span>
+                <i class="relative z-10 fa-solid fa-arrow-up-right-from-square text-xs text-zinc-500 group-hover:text-crimson-bright"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs font-mono text-zinc-500 pt-2">
+            <i class="fa-solid fa-location-dot text-crimson-bright"></i>
+            <span>Based in Dhaka, Bangladesh (UTC+6)</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="spotlight-card rounded-2xl bg-surface border border-zinc-800 p-6 sm:p-8 relative">
+            <form id="contact-form" class="relative z-10 space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" class="block text-xs font-mono text-zinc-400 mb-2">Your Name *</label>
+                  <input type="text" id="sender-name" name="name" required placeholder="e.g." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-crimson transition-colors">
+                  <p id="error-name" class="hidden text-xs text-crimson-bright mt-1.5 font-mono">Please enter your name.</p>
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs font-mono text-zinc-400 mb-2">Email Address *</label>
+                  <input type="email" id="sender-email" name="email" required placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-crimson transition-colors">
+                  <p id="error-email" class="hidden text-xs text-crimson-bright mt-1.5 font-mono">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-subject" class="block text-xs font-mono text-zinc-400 mb-2">Inquiry Type</label>
+                <select id="sender-subject" name="subject" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-sm text-zinc-200 focus:outline-none focus:border-crimson transition-colors">
+                  <option value="Internship / Junior Role">Frontend / Full-Stack Opportunity</option>
+                  <option value="Freelance Web Project">Freelance Web Development Build</option>
+                  <option value="Project Collaboration">Academic / Open-Source Collaboration</option>
+                  <option value="General Hello">General Inquiry</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-mono text-zinc-400 mb-2">Message *</label>
+                <textarea id="sender-message" name="message" rows="4" required placeholder="Tell me about the role, project scope, or timeline..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-crimson transition-colors resize-none"></textarea>
+                <p id="error-message" class="hidden text-xs text-crimson-bright mt-1.5 font-mono">Message must be at least 10 characters long.</p>
+              </div>
+
+              <button type="submit" class="magnetic-btn w-full py-3.5 px-6 rounded-xl font-semibold text-sm bg-crimson hover:bg-crimson-bright text-white shadow-lg shadow-crimson/25 flex items-center justify-center gap-2 cursor-pointer">
+                <span>Send Message</span>
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+              </button>
+            </form>
+
+            <div id="form-success" class="relative z-10 hidden py-10 text-center space-y-4">
+              <div class="w-14 h-14 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto text-2xl">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white">Message Dispatched!</h3>
+              <p class="text-sm text-zinc-400 max-w-md mx-auto">
+                Thanks for reaching out, <span id="confirm-name" class="text-white font-medium"></span>. Your message has been logged and Galib will get back to you shortly.
+              </p>
+              <button onclick="resetContactForm()" class="mt-2 px-5 py-2.5 rounded-xl text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300 hover:text-white hover:border-crimson/50 transition-all cursor-pointer">
+                Send Another Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-800/80 bg-charcoal/80 relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-xs font-mono text-zinc-400">
+        <span class="font-bold text-white">GHR<span class="text-crimson-bright">.</span></span>
+        <span>&copy; 2026 Galib Hasan Rafe.</span>
+      </div>
+      <button onclick="scrollToTop()" class="magnetic-btn px-4 py-2 rounded-lg text-xs font-mono bg-obsidian border border-zinc-800 text-zinc-300 hover:border-crimson/50 hover:text-white flex items-center gap-2 cursor-pointer">
+        <span>Back to Top</span>
+        <i class="fa-solid fa-arrow-up text-crimson-bright"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- PROJECT PREVIEW MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div id="modal-card" class="bg-charcoal border border-zinc-800 rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl crimson-glow max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-obsidian border border-zinc-800 text-zinc-400 hover:text-white hover:border-crimson/50 flex items-center justify-center cursor-pointer transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-body" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Main Interactive JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
